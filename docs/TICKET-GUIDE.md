@@ -145,9 +145,9 @@ export const BRAND = {
 2. Project Settings → **API Keys** (หรือ Data API): คัดลอก Project URL, anon/publishable key, service_role/secret key
 3. สร้าง `.env.local` ที่รากโปรเจกต์ (`.gitignore` กันไว้แล้ว)
 ```
-NEXT_PUBLIC_SUPABASE_URL=https://xxxx.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=...
-SUPABASE_SERVICE_ROLE_KEY=...
+NEXT_PUBLIC_URL=https://xxxx.supabase.co
+NEXT_PUBLIC_ANON=...
+SUPABASE_SERVICE=...
 ADMIN_PASSCODE=ตั้งเองยาวๆ
 COOKIE_SECRET=สุ่มยาวๆ
 ```
@@ -160,8 +160,8 @@ import { createClient } from "@supabase/supabase-js";
 // Server only. Uses the service role key: never import this in a "use client" file.
 export function getServerClient() {
   return createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!,
+    process.env.NEXT_PUBLIC_URL!,
+    process.env.SUPABASE_SERVICE!,
     { auth: { persistSession: false } },
   );
 }
