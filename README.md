@@ -1,6 +1,7 @@
 # KitHub: Website Kit Template 
 
-**Live demo:** [https://kithub.vercel.app](https://website-kit-wine.vercel.app/)
+**Live demo:** [https://kithub.vercel.app](https://website-kit-wine.vercel.app/) 
+**ADMIN_PASSCODE:** phuwanai24
 
 A press and brand kit catalog for a **fictional brand** (KitHub), built as a portfolio project.
 Visitors browse kits, search, filter by tag and download. Every download is counted in a database
