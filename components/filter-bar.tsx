@@ -10,12 +10,12 @@ type Props = {
 };
 
 const pill = (active: boolean) =>
-  `px-4 py-3 text-sm uppercase tracking-[0.08em] ${active ? "bg-foreground text-background" : ""}`;
+  `whitespace-nowrap px-4 py-3 text-sm uppercase tracking-[0.08em] ${active ? "bg-foreground text-background" : ""}`;
 
 export function FilterBar({ q, tag, sort, total, tags }: Props) {
   return (
     <div className="flex flex-wrap border-y-2 border-foreground">
-      <form action="/" method="get" className="min-w-64 flex-1 px-12 py-3">
+      <form action="/" method="get" className="min-w-64 flex-1 px-4 py-3 md:px-12">
         <input
           name="q"
           defaultValue={q}
@@ -26,7 +26,7 @@ export function FilterBar({ q, tag, sort, total, tags }: Props) {
         {sort !== "downloads" && <input type="hidden" name="sort" value={sort} />}
       </form>
 
-      <nav className="flex">
+      <nav className="flex w-full overflow-x-auto md:w-auto">
         <Link href={catalogHref({ q, sort })} className={pill(!tag)}>
           All {total}
         </Link>
@@ -37,7 +37,7 @@ export function FilterBar({ q, tag, sort, total, tags }: Props) {
         ))}
       </nav>
 
-      <nav className="flex">
+      <nav className="flex w-full overflow-x-auto md:w-auto">
         <Link href={catalogHref({ q, tag, sort: "downloads" })} className={pill(sort === "downloads")}>
           Most downloaded
         </Link>

@@ -18,7 +18,7 @@ const MESSAGES: Record<string, string> = {
 
 export default function TagsPage({ searchParams }: { searchParams: SearchParams }) {
   return (
-    <Suspense fallback={<main className="px-12 py-12" />}>
+    <Suspense fallback={<main className="px-4 py-12 md:px-12" />}>
       <TagsContent searchParams={searchParams} />
     </Suspense>
   );
@@ -27,8 +27,8 @@ export default function TagsPage({ searchParams }: { searchParams: SearchParams 
 async function TagsContent({ searchParams }: { searchParams: SearchParams }) {
   if (!(await isAdmin())) {
     return (
-      <main className="px-12 py-12">
-        <h1 className="font-display text-7xl font-bold tracking-[-0.02em]">Enter the passcode.</h1>
+      <main className="px-4 py-12 md:px-12">
+        <h1 className="font-display text-4xl font-bold tracking-[-0.02em] sm:text-5xl md:text-7xl">Enter the passcode.</h1>
         <PasscodeForm />
       </main>
     );
@@ -55,9 +55,9 @@ async function TagsAdmin({ tagId, error }: { tagId?: string; error?: string }) {
   );
 
   return (
-    <main className="px-12 py-12">
+    <main className="px-4 py-12 md:px-12">
       <div className="flex items-start justify-between">
-        <h1 className="font-display text-7xl font-bold tracking-[-0.02em]">Tags</h1>
+        <h1 className="font-display text-5xl font-bold tracking-[-0.02em] md:text-7xl">Tags</h1>
         <form action={logout}>
           <Button type="submit" variant="outline">Sign out</Button>
         </form>
@@ -69,9 +69,10 @@ async function TagsAdmin({ tagId, error }: { tagId?: string; error?: string }) {
         </p>
       )}
 
-      <div className="mt-12 grid grid-cols-12 gap-6">
-        <section className="col-span-8">
-          <table className="w-full text-left">
+      <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-12">
+        <section className="md:col-span-8">
+          <div className="overflow-x-auto">
+          <table className="w-full min-w-[320px] text-left">
             <thead>
               <tr className="border-b border-border text-[11px] uppercase tracking-[0.08em]">
                 <th className="py-2 font-normal">Tag</th>
@@ -91,6 +92,7 @@ async function TagsAdmin({ tagId, error }: { tagId?: string; error?: string }) {
               ))}
             </tbody>
           </table>
+          </div>
 
           <form action={createTag} className="mt-8 flex gap-3">
             <input
@@ -104,7 +106,7 @@ async function TagsAdmin({ tagId, error }: { tagId?: string; error?: string }) {
           </form>
         </section>
 
-        <section className="col-span-4">
+        <section className="md:col-span-4">
           {selected ? (
             <>
               <p className="text-[11px] uppercase tracking-[0.08em]">Edit tag</p>
