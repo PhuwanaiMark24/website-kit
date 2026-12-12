@@ -27,7 +27,7 @@ Website Kit Template: a small catalog site where journalists download press and 
 - No CI. Do not create `.github/workflows`. Before pushing, I run `npm run lint; npm run build` by hand (PowerShell: use `;`, not `&&`).
 - Do not commit, push or install packages without asking me first.
 - Never invent real people, brands or data. The brand is fictional; say so in the footer.
-- Secrets (`SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_PASSCODE`, DB URLs) are server-only. Never prefix with `NEXT_PUBLIC_`, never log, never commit `.env.local`. Never paste real keys into chat.
+- Secrets (`SUPABASE_SERVICE`, `ADMIN_PASSCODE`, DB URLs) are server-only. Never prefix with `NEXT_PUBLIC_`, never log, never commit `.env.local`. Never paste real keys into chat.
 - Download counting goes through the route handler `/dl/[slug]` (record, then redirect). Do not trust the client to report downloads.
 - Visitors are anonymous: a random `visitor_id` cookie only. Store no names, emails or raw IPs.
 
