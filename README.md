@@ -148,21 +148,7 @@ The goal is to understand the code and explain it, not to type every line alone.
 | 5 | `feat/tags-admin` | Page `/tags` with passcode | A1–A5 | 18:15–19:45 |
 | 6 | `chore/release` | Metadata, responsive, final test, final README | R1–R4 | 19:45–21:00 |
 
-Total: 32 tickets. Everything must be merged and live **by 23:00 on the same day**.
-
-### Day schedule
-
-| Time | What |
-|---|---|
-| 09:15–12:15 | Branch 1 and 2 |
-| 12:15–13:00 | Lunch |
-| 13:00–16:00 | Branch 3 (the biggest one, protect this time) |
-| 16:00–17:30 | Branch 4 |
-| 17:30–18:15 | Dinner |
-| 18:15–19:45 | Branch 5 |
-| 19:45–21:00 | Branch 6 |
-| 21:00–22:00 | Final production test (checklist in section 7) |
-| 22:00–23:00 | **Buffer only.** Fix bugs, never start new features |
+Total: 32 tickets. Everything must be merged and live 
 
 **Checkpoints.** If a branch is not merged 30 minutes after its time box ends, stop and cut from the list in section 5 instead of squeezing the next branch. Stretch tickets (S5 and similar) start only if the branch is ahead of schedule.
 
