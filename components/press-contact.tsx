@@ -2,14 +2,13 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-
-const EMAIL = "press@kithub.example";
+import { BRAND } from "@/lib/brand";
 
 export function PressContact() {
   const [copied, setCopied] = useState(false);
 
   async function handleCopy() {
-    await navigator.clipboard.writeText(EMAIL);
+    await navigator.clipboard.writeText(BRAND.email);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }
@@ -22,7 +21,7 @@ export function PressContact() {
             Journalists and agencies: write to the press desk for interviews, embargoed material and larger files.
         </p>
       </div>
-      <p className="col-span-6 font-display text-5xl font-bold tracking-[-0.02em]">{EMAIL}</p>
+      <p className="col-span-6 font-display text-5xl font-bold tracking-[-0.02em]">{BRAND.email}</p>
       <div className="col-span-3">
         <Button variant="outline" onClick={handleCopy}>
             {copied ? "Copied" : "Copy email"}
