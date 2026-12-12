@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { PressContact } from "@/components/press-contact";
 
 export default function Home() {
   return (
@@ -11,6 +12,7 @@ export default function Home() {
       <div className="mt-6">
         <Button>Download</Button>
       </div>
+      <PressContact/>
     </main>
   );
 }

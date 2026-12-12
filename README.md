@@ -52,7 +52,7 @@ Why it is built this way:
 
 | Table | Columns |
 |---|---|
-| `kits` | id, slug, title, description, thumbnail_url, file_path, download_count, created_at |
+| `kits` | id, slug, title, description, meta (e.g. "ZIP · 8 files · 1.2 MB"), thumbnail_url, file_path, download_count, created_at |
 | `tags` | id, name, slug |
 | `kit_tags` | kit_id, tag_id |
 | `downloads` | id, kit_id, visitor_id, created_at |
@@ -165,6 +165,8 @@ Notes: `main` is always the deployed version. Never commit straight to `main` af
 ---
 
 ## 4. Tickets
+
+Step-by-step instructions for every ticket (concepts, code skeletons, "done when", commit messages) are in **[`docs/TICKET-GUIDE.md`](docs/TICKET-GUIDE.md)**.
 
 Legend: **Done when** is the check. Items marked *(stretch)* are done last if time remains. Everything else is required.
 
