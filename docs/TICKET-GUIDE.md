@@ -260,6 +260,11 @@ create index downloads_created_idx on downloads (created_at);
 **ไอเดีย:** RLS คือ "ยามหน้าประตูระดับแถว" เมื่อเปิดแล้ว ถ้าไม่มี policy อนุญาต แถวนั้นจะมองไม่เห็นสำหรับเบราว์เซอร์ (anon) ส่วน service_role ผ่านได้เสมอ เรารัน `/dl` และสถิติฝั่งเซิร์ฟเวอร์ด้วย service_role ส่วนเบราว์เซอร์ต้องอ่านแค่ kits/tags (เพื่อ Realtime)
 
 ```sql
+-- สิทธิ์ระดับตาราง (โปรเจกต์ Supabase ใหม่ไม่แจกให้อัตโนมัติ ไม่มีจะขึ้น 42501 permission denied)
+grant select, insert, update, delete on kits, tags, kit_tags, downloads to service_role;
+grant usage, select on all sequences in schema public to service_role;
+grant select on kits, tags, kit_tags to anon;  -- anon อ่านได้เฉพาะ 3 ตาราง ไม่ให้แตะ downloads
+
 alter table kits      enable row level security;
 alter table tags      enable row level security;
 alter table kit_tags  enable row level security;
@@ -270,14 +275,22 @@ create policy "public read tags"     on tags     for select to anon using (true)
 create policy "public read kit_tags" on kit_tags for select to anon using (true);
 -- downloads: ไม่มี policy = anon อ่านไม่ได้เลย
 ```
-**ทดสอบ** ใน SQL Editor (ยังไม่มีข้อมูลก็รันได้ ผลต้องไม่ error):
+**ทดสอบ** ใน SQL Editor รันทีละบล็อก (ผลที่ถูกต้องต่างกัน):
 ```sql
 set role anon;
 select count(*) from kits;
+```
+ต้องได้ตัวเลข (ตอนนี้ 0 หลัง D4 = 6) แล้วรัน:
+```sql
 select count(*) from downloads;
+```
+ต้อง **ขึ้น `permission denied for table downloads`** = ถูกต้อง แปลว่า anon (เบราว์เซอร์) อ่านบันทึกการดาวน์โหลดไม่ได้ จบแล้วรัน:
+```sql
 reset role;
 ```
-**เสร็จเมื่อ:** Table Editor ไม่ขึ้นป้ายเตือน "RLS disabled" ที่ตารางไหน (ตรวจอีกครั้งหลัง D4: ผล `kits` = 6, `downloads` = 0 ภายใต้ role anon)
+(ถ้า error ค้าง ให้รัน `reset role;` ก่อนทำอย่างอื่น)
+
+**เสร็จเมื่อ:** Table Editor ไม่ขึ้นป้ายเตือน "RLS disabled" ที่ตารางไหน, anon อ่าน `kits` ได้, anon อ่าน `downloads` ไม่ได้ (permission denied)
 **Commit:** `feat(database): enable RLS with public read on kits, tags, kit_tags`
 **อธิบายกลับ:** ทำไม `downloads` ไม่มี policy เลย
 
