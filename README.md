@@ -247,13 +247,13 @@ Mini-CMS with file upload and Draft/Published, zip bundles generated on request,
 
 ## 7. Final test checklist
 
-- [ ] Download a kit: file saves, count +1, repeat within 1 minute does not add
-- [ ] Two tabs: counter on `/` moves without refresh
-- [ ] `/dashboard` numbers move after a download
-- [ ] Search, tag filter and sort work, and the URL can be shared
-- [ ] `/tags` shows nothing without the passcode; changes persist
-- [ ] No secret in the browser bundle or in git (`git grep -i service_role`)
-- [ ] `npm run lint; npm run build` pass, and the Vercel production URL works
+- [x] Download a kit: file saves, count +1, repeat within 1 minute does not add
+- [x] Two tabs: counter on `/` moves without refresh
+- [x] `/dashboard` numbers move after a download
+- [x] Search, tag filter and sort work, and the URL can be shared
+- [x] `/tags` shows nothing without the passcode; changes persist
+- [x] No secret in the browser bundle or in git (`git grep -i service_role`)
+- [x] `npm run lint; npm run build` pass, and the Vercel production URL works
 
 ## 8. Run locally
 
