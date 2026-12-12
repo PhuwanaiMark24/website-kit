@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# personal study notes (Thai), kept local only
+docs/TICKET-*.md

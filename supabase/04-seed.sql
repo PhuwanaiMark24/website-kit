@@ -41,7 +41,7 @@ from (values
 join kits k on k.slug = v.kit_slug
 join tags t on t.slug = v.tag_slug;
 
--- ประวัติดาวน์โหลด 30 วัน (visitor สุ่มจากกลุ่ม ~400 คน)
+-- 30 days of download history (random visitors from a pool of about 400)
 insert into downloads (kit_id, visitor_id, created_at)
 select k.id,
        md5((floor(random() * 400))::text)::uuid,
@@ -53,5 +53,5 @@ join (values
 ) as v(slug, n) on v.slug = k.slug
 cross join lateral generate_series(1, v.n);
 
--- ทำให้ตัวนับบน kits ตรงกับจำนวนแถวจริง
+-- Make the counter on kits match the real number of rows
 update kits set download_count = (select count(*) from downloads where downloads.kit_id = kits.id);

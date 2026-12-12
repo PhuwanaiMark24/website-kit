@@ -29,6 +29,6 @@ begin
 end;
 $$;
 
--- เรียกได้เฉพาะฝั่งเซิร์ฟเวอร์ (service_role) ไม่ใช่เบราว์เซอร์
+-- Callable from the server only (service_role), never from the browser
 revoke execute on function track_download(text, uuid) from public, anon, authenticated;
 grant  execute on function track_download(text, uuid) to service_role;

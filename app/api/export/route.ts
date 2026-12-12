@@ -8,7 +8,7 @@ export async function GET(request: Request) {
 
     const since = days ? new Date(Date.now() - days * 86_400_000).toISOString() : null;
 
-    // Supabase ส่งได้สูงสุด 1,000 แถวต่อคำขอ จึงดึงทีละหน้าจนหมด
+    // Supabase returns at most 1,000 rows per request, so fetch page by page until done
     const supabase = getServerClient();
     const PAGE = 1000;
     const rows: { created_at: string; kits: unknown }[] = [];
