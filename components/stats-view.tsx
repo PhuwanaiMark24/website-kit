@@ -54,9 +54,9 @@ export function StatsView({ initial }: { initial: Stats }) {
   const max7 = Math.max(...stats.last7.map((d) => d.downloads), 1);
 
   return (
-    <div className="px-12 py-12">
-      <div className="flex items-end justify-between">
-        <h1 className="font-display text-[96px] font-bold leading-none tracking-[-0.02em]">Dashboard</h1>
+    <div className="px-4 py-8 md:px-12 md:py-12">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <h1 className="font-display text-5xl font-bold leading-none tracking-[-0.02em] md:text-[96px]">Dashboard</h1>
         <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.08em]">
           <span className="inline-block size-2 rounded-full bg-signal" />
           Live
@@ -64,7 +64,7 @@ export function StatsView({ initial }: { initial: Stats }) {
         </p>
       </div>
 
-      <div className="mt-6 flex items-center gap-3">
+      <div className="mt-6 flex flex-wrap items-center gap-3">
         {(["7", "30", "all"] as const).map((r) => (
           <button
             key={r}
@@ -82,19 +82,20 @@ export function StatsView({ initial }: { initial: Stats }) {
         </Button>
       </div>
 
-      <div className="mt-12 grid grid-cols-4 gap-6">
+      <div className="mt-12 grid grid-cols-2 gap-6 md:grid-cols-4">
         {kpis.map((k) => (
           <div key={k.label} className="border-t border-border pt-3">
             <p className="text-[11px] uppercase tracking-[0.08em]">{k.label}</p>
-            <p className="mt-2 font-display text-7xl font-bold leading-none">{k.value}</p>
+            <p className="mt-2 font-display text-4xl font-bold leading-none md:text-7xl">{k.value}</p>
           </div>
         ))}
       </div>
 
-      <div className="mt-12 grid grid-cols-12 gap-6">
-        <section className="col-span-8">
+      <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-12">
+        <section className="md:col-span-8">
           <p className="text-[11px] uppercase tracking-[0.08em]">(A) Downloads by tag · today</p>
-          <table className="mt-3 w-full text-left">
+          <div className="overflow-x-auto">
+          <table className="mt-3 w-full min-w-[480px] text-left">
             <thead>
               <tr className="border-b border-border text-[11px] uppercase tracking-[0.08em]">
                 <th className="py-2 font-normal">Tag</th>
@@ -116,12 +117,13 @@ export function StatsView({ initial }: { initial: Stats }) {
               ))}
             </tbody>
           </table>
+          </div>
           <p className="mt-3 text-sm text-muted-foreground">
             A kit with several tags counts toward each tag, so tag totals can add up to more than today&apos;s total.
           </p>
         </section>
 
-        <section className="col-span-4">
+        <section className="md:col-span-4">
           <p className="text-[11px] uppercase tracking-[0.08em]">(B) Recent activity</p>
           <ul className="mt-3">
             {stats.recent.map((r, i) => (
@@ -137,10 +139,10 @@ export function StatsView({ initial }: { initial: Stats }) {
         </section>
       </div>
 
-      <div className="mt-12 grid grid-cols-12 gap-6">
-        <section className="col-span-8">
+      <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-12">
+        <section className="md:col-span-8">
           <p className="text-[11px] uppercase tracking-[0.08em]">(C) Downloads · last 7 days</p>
-          <div className="mt-3 flex h-64 items-stretch gap-6">
+          <div className="mt-3 flex h-64 items-stretch gap-2 md:gap-6">
             {stats.last7.map((d, i) => {
               const isToday = i === stats.last7.length - 1;
               return (
@@ -159,7 +161,7 @@ export function StatsView({ initial }: { initial: Stats }) {
           </div>
         </section>
 
-        <section className="col-span-4">
+        <section className="md:col-span-4">
           <p className="text-[11px] uppercase tracking-[0.08em]">(D) Top kits</p>
           <ol className="mt-3">
             {stats.top_kits.map((k, i) => (

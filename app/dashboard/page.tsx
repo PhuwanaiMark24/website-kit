@@ -8,7 +8,7 @@ export const metadata = { title: "Dashboard" };
 export default function DashboardPage() {
   return (
     <main>
-      <Suspense fallback={<p className="px-12 py-12">Loading stats…</p>}>
+      <Suspense fallback={<p className="px-4 py-12 md:px-12">Loading stats…</p>}>
         <DashboardData />
       </Suspense>
       <PressContact />

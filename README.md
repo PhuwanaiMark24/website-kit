@@ -1,4 +1,4 @@
-# KitHub — Website Kit Template
+# KitHub: Website Kit Template
 
 A press and brand kit catalog for a **fictional brand** (KitHub), built as a portfolio project.
 Visitors browse kits, search, filter by tag and download. Every download is counted in a database
@@ -6,9 +6,32 @@ and shows up **live** (no refresh) on the catalog and on a stats dashboard.
 
 > KitHub is not a real company. All names, data and images are made up. The press email is not real.
 
-- **Stack:** Next.js (App Router) · TypeScript · Tailwind · shadcn/ui · Supabase (Postgres + Realtime)
-- **Hosting:** Vercel. **No CI** by design: checks are run by hand (see "Working rules").
-- **Design:** Swiss grid, Funnel Display + Funnel Sans, one orange accent. Source of truth: `CLAUDE.md` and the Figma file.
+![Catalog](docs/screens/home.png)
+
+| Dashboard | Tags admin |
+|---|---|
+| ![Dashboard](docs/screens/dashboard.png) | ![Tags admin](docs/screens/tags.png) |
+
+## What it does
+
+- **Counts every download on the server.** The Download button goes to `/dl/[slug]`, which calls one SQL function that logs the download and adds 1 to the counter in a single transaction. The same visitor is not counted twice within a minute.
+- **Live counters.** Open the catalog in two tabs and download in one: the number moves in the other without a refresh (Supabase Realtime).
+- **Stats dashboard.** Totals, today and unique visitors (Asia/Bangkok time), downloads per tag, recent activity, a 7-day chart and CSV export.
+- **Tag admin behind one passcode.** The passcode is checked on the server and the session is a signed HttpOnly cookie. Every Server Action checks it again, so calling an action directly does not work either.
+- **Row Level Security on every table.** The browser can only read `kits`, `tags` and `kit_tags`. The download log is never readable from the browser.
+
+**Stack:** Next.js (App Router), TypeScript, Tailwind, shadcn/ui, Supabase (Postgres and Realtime), Vercel.
+**Design:** Swiss grid, Funnel Display and Funnel Sans, one orange accent. No CI by design: checks are run by hand.
+
+## Known limits
+
+- Kit files live in `public/kits/`, so someone who knows a direct file URL can download without being counted.
+- No file upload. Kits are seeded from SQL.
+- One shared passcode with only a one second delay after a wrong try. There is no real rate limit, so this is fine for a demo and not for real use.
+- Supabase free projects pause after 7 days without use. The first visit after a pause can fail until the project is restored.
+- Filtering and sorting run in the app, which is fine for six kits but not for thousands.
+
+The rest of this file is the plan I followed to build it: branches, tickets and checks.
 
 ---
 
@@ -78,8 +101,8 @@ lib/
   supabase/browser.ts      browser client (anon key, read + realtime)
   admin.ts                 requireAdmin() passcode check
   types.ts                 shared TypeScript types
-db/
-  schema.sql  seed.sql     run in the Supabase SQL editor
+supabase/
+  01-schema.sql ... 06-stats.sql   run in order in the Supabase SQL editor
 public/kits/               downloadable files
 ```
 
@@ -168,23 +191,23 @@ Notes: `main` is always the deployed version. Never commit straight to `main` af
 
 Legend: **Done when** is the check. Items marked *(stretch)* are done last if time remains. Everything else is required.
 
-### Branch 1 — `feat/foundation`
+### Branch 1: `feat/foundation`
 
 - **F1 · First commit and deploy.** Commit the current setup to `main`, push to GitHub, connect the repo to Vercel. Done when: the default Next.js page is live on a `vercel.app` URL.
 - **F2 · Design tokens.** In `app/globals.css` set fonts (Funnel Display, Funnel Sans), colors (paper, ink, orange accent) and `--radius: 0`. Done when: a test page shows the right fonts and colors, and shadcn buttons have square corners.
 - **F3 · Layout shell.** `navbar.tsx` (numbered nav, active item in orange), `footer.tsx`, `press-contact.tsx` with a Copy email button; wire them in `app/layout.tsx`. Done when: all three routes (empty pages) show the same nav and footer.
-- **F4 · Brand data.** Decide the 6 kits and 5 tags, write them in `db/seed.sql` draft, create thumbnails and kit files in `public/kits/`. Done when: every kit has a thumbnail and a downloadable file.
+- **F4 · Brand data.** Decide the 6 kits and 5 tags, write them in `supabase/04-seed.sql` draft, create thumbnails and kit files in `public/kits/`. Done when: every kit has a thumbnail and a downloadable file.
 - **F5 · Supabase project and env.** Create the Supabase project, put keys in `.env.local` and Vercel env settings (server-only keys without `NEXT_PUBLIC_`). Add `lib/supabase/server.ts` and `browser.ts`. Done when: a test server component reads one row on localhost and on Vercel.
 
-### Branch 2 — `feat/database`
+### Branch 2: `feat/database`
 
-- **D1 · Schema.** `db/schema.sql` with the four tables and indexes. Done when: tables exist in Supabase.
+- **D1 · Schema.** `supabase/01-schema.sql` with the four tables and indexes. Done when: tables exist in Supabase.
 - **D2 · Security rules (RLS).** Enable RLS everywhere; public `select` only on `kits`, `tags`, `kit_tags`. Done when: the browser client cannot read `downloads`, and can read `kits`.
 - **D3 · `track_download` function.** SQL function: insert into `downloads` and add 1 to `download_count` in one transaction, skip repeats from the same visitor + kit within 1 minute. Done when: calling it twice quickly adds 1, a minute later adds another 1.
-- **D4 · Seed data.** `db/seed.sql` loads kits, tags, `kit_tags`, plus some past downloads so the dashboard has history. Done when: the table counts match the design (6 kits).
+- **D4 · Seed data.** `supabase/04-seed.sql` loads kits, tags, `kit_tags`, plus some past downloads so the dashboard has history. Done when: the table counts match the design (6 kits).
 - **D5 · Realtime and types.** `alter publication supabase_realtime add table kits;` and `lib/types.ts` for the row types. Done when: a change to `download_count` in the SQL editor arrives in a test listener.
 
-### Branch 3 — `feat/catalog`
+### Branch 3: `feat/catalog`
 
 - **C1 · Kit list from the database.** Server component fetches kits with their tags and renders a plain list. Done when: 6 kits appear from real data.
 - **C2 · Kit row UI.** `kit-row.tsx` in the Swiss index layout (index, image, text, counter, buttons). Done when: it matches the Figma frame 1.
@@ -195,7 +218,7 @@ Legend: **Done when** is the check. Items marked *(stretch)* are done last if ti
 - **C7 · Empty and error states.** No results message, failed download message. Done when: searching for nonsense shows a clear message.
 - **C8 · Merge check.** Lint, build, click through on the Vercel preview. Done when: the whole catalog flow works in production.
 
-### Branch 4 — `feat/dashboard`
+### Branch 4: `feat/dashboard`
 
 - **S1 · Stats queries.** `app/api/stats/route.ts` returns totals, today, unique visitors today (Asia/Bangkok), downloads per tag, recent activity, last 7 days, top kits. Done when: the JSON matches the seed data when checked by hand.
 - **S2 · Dashboard layout.** Page with KPI numbers and the per-tag table (8 + 4 split, no cards). Done when: it matches Figma frame 2.
@@ -203,7 +226,7 @@ Legend: **Done when** is the check. Items marked *(stretch)* are done last if ti
 - **S4 · Live updates.** Subscribe to Realtime on `kits` as a ping, then refetch `/api/stats`. Done when: downloading on `/` changes the dashboard numbers within a couple of seconds.
 - **S5 · CSV export with range.** *(stretch)* `app/api/export/route.ts` plus the 7 days / 30 days / All time selector. Done when: the downloaded CSV matches the chosen range. If skipped, remove the button.
 
-### Branch 5 — `feat/tags-admin`
+### Branch 5: `feat/tags-admin`
 
 - **A1 · Passcode check.** `lib/admin.ts` `requireAdmin()`: compare with `ADMIN_PASSCODE`, signed HttpOnly cookie, about 1 second delay after a wrong code. Done when: a wrong code is rejected and a correct one sets the cookie.
 - **A2 · Passcode gate page.** `/tags` shows the gate when not signed in (Figma frame 3a). Done when: visiting `/tags` without the cookie never shows tag data.
@@ -211,7 +234,7 @@ Legend: **Done when** is the check. Items marked *(stretch)* are done last if ti
 - **A4 · Assign kits to tags.** The "Kits with this tag" checklist writes `kit_tags`. Done when: the catalog filter reflects the new assignment.
 - **A5 · Sign out.** Clear the cookie. Done when: after sign out the gate comes back.
 
-### Branch 6 — `chore/release`
+### Branch 6: `chore/release`
 
 - **R1 · Metadata and social image.** Page titles, description, one static OG image. Done when: a link preview tool shows title and image.
 - **R2 · Responsive pass.** The grid works on a phone width (rows stack, nav collapses). Done when: no horizontal scroll at 390 px.
@@ -261,4 +284,4 @@ ADMIN_PASSCODE=...              # server only
 COOKIE_SECRET=...               # server only, random long string
 ```
 
-Run the SQL in `db/schema.sql`, then `db/seed.sql`, in the Supabase SQL editor.
+Then run the files in `supabase/` in order (`01-schema.sql` to `06-stats.sql`) in the Supabase SQL editor. Run `04-seed.sql` only once, because running it again duplicates the download history.

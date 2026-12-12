@@ -10,8 +10,8 @@ type SearchParams = Promise<{ q?: string; tag?: string; sort?: string }>;
 export default function Home({ searchParams }: { searchParams: SearchParams }) {
   return (
     <main>
-      <section className="px-12 pb-12 pt-16">
-        <h1 className="font-display text-[148px] font-bold leading-[0.9] tracking-[-0.03em]">
+      <section className="px-4 pb-12 pt-10 md:px-12 md:pt-16">
+        <h1 className="font-display text-5xl font-bold leading-[0.9] tracking-[-0.03em] sm:text-7xl md:text-[148px]">
           Website Kit Template
         </h1>
         <p className="mt-6 max-w-xl text-lg text-muted-foreground">
@@ -19,7 +19,7 @@ export default function Home({ searchParams }: { searchParams: SearchParams }) {
         </p>
       </section>
 
-      <Suspense fallback={<p className="px-12 py-6">Loading kits…</p>}>
+      <Suspense fallback={<p className="px-4 py-6 md:px-12">Loading kits…</p>}>
         <Catalog searchParams={searchParams} />
       </Suspense>
       <PressContact />
@@ -63,7 +63,7 @@ async function Catalog({ searchParams }: { searchParams: SearchParams }) {
     <>
       <FilterBar q={q} tag={tag} sort={sort} total={all.length} tags={tags} />
       {list.length === 0 ? (
-        <div className="px-12 py-12">
+        <div className="px-4 py-12 md:px-12">
           <p className="font-display text-3xl font-bold tracking-[-0.02em]">
             No kits match {q ? `"${q}"` : "these filters"}.
           </p>

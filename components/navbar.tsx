@@ -14,7 +14,7 @@ export function Navbar() {
 
   return (
     <header className="flex items-stretch justify-between border-b-2 border-foreground">
-      <Link href="/" className="px-12 py-4 font-display text-xl font-bold">
+      <Link href="/" className="px-4 py-4 font-display text-xl font-bold md:px-12">
         KitHub
       </Link>
       <nav className="flex">
@@ -24,9 +24,9 @@ export function Navbar() {
             <Link
               key={l.href}
               href={l.href}
-              className={`flex items-center gap-2 px-6 text-sm ${active ? "bg-signal" : ""}`}
+              className={`flex items-center gap-2 px-3 text-sm md:px-6 ${active ? "bg-signal" : ""}`}
             >
-                <span className="text-[11px]">{l.n}</span>
+                <span className="hidden text-[11px] sm:inline">{l.n}</span>
                 {l.label}
             </Link>
           );
