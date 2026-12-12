@@ -5,8 +5,8 @@ let client: SupabaseClient | null = null;
 export function getBrowserClient() {
     if(!client) {
         client = createClient(
-            process.env.NEXT_PUBLIC_URL!,
-            process.env.NEXT_PUBLIC_ANON!,
+            process.env.NEXT_PUBLIC1!,
+            process.env.NEXT_PUBLIC2!,
         );
     }
     return client;
