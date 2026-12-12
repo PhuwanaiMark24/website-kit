@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
-  // ชื่อไม่ขึ้นต้นด้วย NEXT_PUBLIC_ จึงต้องบอก Next ให้ส่งสองตัวนี้ไปฝั่งเบราว์เซอร์เอง (ค่า publishable เท่านั้น)
+  // These names do not start with NEXT_PUBLIC_, so tell Next to expose both to the browser (publishable values only)
   env: {
     NEXT_PUBLIC1: process.env.NEXT_PUBLIC1,
     NEXT_PUBLIC2: process.env.NEXT_PUBLIC2,

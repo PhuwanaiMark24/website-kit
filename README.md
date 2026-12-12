@@ -166,8 +166,6 @@ Notes: `main` is always the deployed version. Never commit straight to `main` af
 
 ## 4. Tickets
 
-Step-by-step instructions for every ticket (concepts, code skeletons, "done when", commit messages) are in **[`docs/TICKET-GUIDE.md`](docs/TICKET-GUIDE.md)**.
-
 Legend: **Done when** is the check. Items marked *(stretch)* are done last if time remains. Everything else is required.
 
 ### Branch 1 — `feat/foundation`
