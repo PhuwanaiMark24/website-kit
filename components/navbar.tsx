@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { BRAND } from "@/lib/brand";
 
 const links = [
-  { href: "/", n: "01", label: "Templates" },
+  { href: "/", n: "01", label: "Sheets" },
   { href: "/dashboard", n: "02", label: "Dashboard" },
   { href: "/tags", n: "03", label: "Tags" },
 ];
@@ -15,7 +16,7 @@ export function Navbar() {
   return (
     <header className="flex items-stretch justify-between border-b-2 border-foreground">
       <Link href="/" className="px-4 py-4 font-display text-xl font-bold md:px-12">
-        KitHub
+        {BRAND.name}
       </Link>
       <nav className="flex">
         {links.map((l) => {

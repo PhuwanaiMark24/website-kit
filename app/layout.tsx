@@ -20,8 +20,8 @@ export const metadata: Metadata = {
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : "http://localhost:3000",
   ),
-  title: { default: "KitHub | Website Kit Template", template: "%s | KitHub" },
-  description: "Free press and brand kits from KitHub, a fictional brand made as a portfolio demo.",
+  title: { default: "Cribdeck | Free cheat sheets", template: "%s | Cribdeck" },
+  description: "Free cheat sheets from Cribdeck, a fictional brand made as a portfolio demo.",
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

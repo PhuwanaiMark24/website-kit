@@ -19,7 +19,7 @@ export function FilterBar({ q, tag, sort, total, tags }: Props) {
         <input
           name="q"
           defaultValue={q}
-          placeholder="Search kits"
+          placeholder="Search sheets"
           className="w-full bg-transparent outline-none"
         />
         {tag && <input type="hidden" name="tag" value={tag} />}

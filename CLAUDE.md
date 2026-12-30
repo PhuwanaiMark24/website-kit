@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Website Kit Template: a small catalog site where journalists download press and brand kits, with live download counters and a PR dashboard. Portfolio demo with a fictional brand. Next.js (App Router) + TypeScript + Tailwind + shadcn/ui, Supabase (Postgres + Realtime), deployed on Vercel.
+Cribdeck: a small catalog site where visitors download web development cheat sheets, with live download counters and a stats dashboard. In code and in the database a sheet is still called a `kit`. Portfolio demo with a fictional brand. Next.js (App Router) + TypeScript + Tailwind + shadcn/ui, Supabase (Postgres + Realtime), deployed on Vercel.
 
 ## Read before any task
 
@@ -10,7 +10,7 @@ Website Kit Template: a small catalog site where journalists download press and 
 
 ## Pages
 
-1. `/` catalog: search, tag filter, sort, kit cards, download counters that update live.
+1. `/` catalog: search, tag filter, sort, sheet rows, download counters that update live.
 2. `/dashboard` real-time stats: totals, today, unique visitors, per-tag table, 7-day chart, recent activity.
 3. `/tags` tag management behind one shared passcode (env `ADMIN_PASSCODE`, signed cookie). No user accounts.
 
@@ -53,9 +53,9 @@ Flush-left type, hard rules instead of cards, huge numerals, one loud accent.
 - **Accent (1 only):** signal orange `#FF4F1F`. Always put ink text on it, never paper-colored text (contrast). Use it only for: the active nav block, the live dot, the `+1` badge, today's chart bar, the primary action fill.
 - **Neutrals:** paper `#F3F1EC` (background), ink `#111111` (text and rules), muted `#6B6A66` (secondary text). Helpers: pale `#E4E1D9`, mid `#C9C5BA`, light rule `#CFCBC2`.
 - **Fonts:** display = **Funnel Display** (Bold/ExtraBold, tracking -2%), body = **Funnel Sans** (Regular/Medium/SemiBold). Both are open-licensed Google Fonts and cover Latin only, so site copy stays English. Load with `next/font/google`; if Next 16 does not list them, use `@fontsource-variable/funnel-display` and `@fontsource-variable/funnel-sans`.
-- **Type scale (px):** 11 caps label (tracking +8%) · 13 · 15 body · 18 lead · 22-24 table figures · 36-52 kit titles · 64-96 counters · 148-164 page titles.
+- **Type scale (px):** 11 caps label (tracking +8%) · 13 · 15 body · 18 lead · 22-24 table figures · 36-52 sheet titles · 64-96 counters · 148-164 page titles.
 - **Grid:** 1440 wide, 12 columns, 48 margin, 24 gutter (column = 90). Spans: 3 = 318, 5 = 546, 8 = 888, 9 = 1002, 12 = 1344.
 - **Shape:** radius 0 everywhere. 1px ink rules between rows, 2px ink rules above sections. No shadows, no gradients, no icon badges.
 - **Layout rhythm:** `/` is a ruled index, not a card grid. Row = 90 index | 318 image | 546 text | 318 counter + download. The first row is larger (taller image, 52px title). `/dashboard` has no cards: numerals separated by rules, tables and lists on an 8 + 4 column split.
-- **Labels:** small caps with section markers like `(A) Downloads by tag`. Numbered nav: `01 Templates`, `02 Dashboard`, `03 Tags`.
+- **Labels:** small caps with section markers like `(A) Downloads by tag`. Numbered nav: `01 Sheets`, `02 Dashboard`, `03 Tags`.
 - **Implementation:** set the fonts, colors and `--radius: 0` once in `app/globals.css`. shadcn components inherit them; do not restyle components one by one.

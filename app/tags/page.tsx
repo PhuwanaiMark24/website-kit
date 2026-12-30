@@ -76,7 +76,7 @@ async function TagsAdmin({ tagId, error }: { tagId?: string; error?: string }) {
             <thead>
               <tr className="border-b border-border text-[11px] uppercase tracking-[0.08em]">
                 <th className="py-2 font-normal">Tag</th>
-                <th className="py-2 font-normal">Kits</th>
+                <th className="py-2 font-normal">Sheets</th>
                 <th className="py-2 font-normal" />
               </tr>
             </thead>
@@ -126,7 +126,7 @@ async function TagsAdmin({ tagId, error }: { tagId?: string; error?: string }) {
                 <Button type="submit" variant="outline">Delete tag</Button>
               </form>
 
-              <p className="mt-10 text-[11px] uppercase tracking-[0.08em]">Kits with this tag</p>
+              <p className="mt-10 text-[11px] uppercase tracking-[0.08em]">Sheets with this tag</p>
               <form action={saveTagKits} className="mt-3">
                 <input type="hidden" name="tagId" value={selected.id} />
                 {(kits ?? []).map((k) => (
@@ -135,7 +135,7 @@ async function TagsAdmin({ tagId, error }: { tagId?: string; error?: string }) {
                     {k.title}
                   </label>
                 ))}
-                <Button type="submit" className="mt-4">Save kits</Button>
+                <Button type="submit" className="mt-4">Save sheets</Button>
               </form>
             </>
           ) : (

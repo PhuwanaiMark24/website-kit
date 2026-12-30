@@ -12,14 +12,14 @@ export default function Home({ searchParams }: { searchParams: SearchParams }) {
     <main>
       <section className="px-4 pb-12 pt-10 md:px-12 md:pt-16">
         <h1 className="font-display text-5xl font-bold leading-[0.9] tracking-[-0.03em] sm:text-7xl md:text-[148px]">
-          Website Kit Template
+          Cribdeck
         </h1>
         <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-          Free press and brand kits. Download what you need, no sign-up.
+          Web development notes from a first-year student. Written in Thai, free to download, no sign-up.
         </p>
       </section>
 
-      <Suspense fallback={<p className="px-4 py-6 md:px-12">Loading kits…</p>}>
+      <Suspense fallback={<p className="px-4 py-6 md:px-12">Loading sheets…</p>}>
         <Catalog searchParams={searchParams} />
       </Suspense>
       <PressContact />
@@ -65,7 +65,7 @@ async function Catalog({ searchParams }: { searchParams: SearchParams }) {
       {list.length === 0 ? (
         <div className="px-4 py-12 md:px-12">
           <p className="font-display text-3xl font-bold tracking-[-0.02em]">
-            No kits match {q ? `"${q}"` : "these filters"}.
+            No sheets match {q ? `"${q}"` : "these filters"}.
           </p>
           <Link href="/" className="mt-4 inline-block underline">
             Clear filters
