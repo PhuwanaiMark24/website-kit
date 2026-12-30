@@ -7,17 +7,16 @@ import {
   Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger,
 } from "@/components/ui/dialog";
 import { LiveCounter } from "@/components/live-counter";
-import { BRAND } from "@/lib/brand";
 import type { Kit } from "@/lib/types";
 
 export function PreviewDialog({ kit }: { kit: Kit }) {
   const [copied, setCopied] = useState(false);
 
-async function copyBoilerplate() {
-  await navigator.clipboard.writeText(BRAND.boilerplate);
-  setCopied(true);
-  setTimeout(() => setCopied(false), 2000);
-}
+  async function copyLink() {
+    await navigator.clipboard.writeText(`${window.location.origin}/dl/${kit.slug}`);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  }
 
   return (
     <Dialog>
@@ -52,8 +51,8 @@ async function copyBoilerplate() {
             </div>
         </div>
         <div className="flex gap-3">
-          <Button variant="outline" onClick={copyBoilerplate}>
-            {copied ? "Copied" : "Copy boilerplate"}
+          <Button variant="outline" onClick={copyLink}>
+            {copied ? "Copied" : "Copy link"}
           </Button>
           <Button asChild>
             <a href={`/dl/${kit.slug}`}>Download</a>

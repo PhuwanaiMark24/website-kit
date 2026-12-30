@@ -41,7 +41,7 @@ export function StatsView({ initial }: { initial: Stats }) {
   }, []);
 
   const first = stats.by_tag[0];
-  const topTag = first && first.downloads > 0 ? first.name : "—";
+  const topTag = first && first.downloads > 0 ? first.name : "None";
 
   const kpis = [
     { label: "Total downloads", value: fmt(stats.total) },
@@ -119,7 +119,7 @@ export function StatsView({ initial }: { initial: Stats }) {
           </table>
           </div>
           <p className="mt-3 text-sm text-muted-foreground">
-            A kit with several tags counts toward each tag, so tag totals can add up to more than today&apos;s total.
+            A sheet with several tags counts toward each tag, so tag totals can add up to more than today&apos;s total.
           </p>
         </section>
 
@@ -162,7 +162,7 @@ export function StatsView({ initial }: { initial: Stats }) {
         </section>
 
         <section className="md:col-span-4">
-          <p className="text-[11px] uppercase tracking-[0.08em]">(D) Top kits</p>
+          <p className="text-[11px] uppercase tracking-[0.08em]">(D) Top sheets</p>
           <ol className="mt-3">
             {stats.top_kits.map((k, i) => (
               <li key={k.slug} className="flex justify-between border-b border-border py-3">

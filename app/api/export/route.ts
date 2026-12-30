@@ -40,7 +40,7 @@ export async function GET(request: Request) {
         return `${day},${cell(title)},${n}`;
         });
 
-    const csv = "date,kit,downloads\n" + lines.join("\n");
+    const csv = "date,sheet,downloads\n" + lines.join("\n");
     return new Response(csv, {
         headers: {
         "Content-Type": "text/csv; charset=utf-8",
