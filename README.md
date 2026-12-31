@@ -1,8 +1,8 @@
-# Cribdeck
+# Cribdeck Cheat Sheet Library
 
 Free web development cheat sheets, written in Thai by a first-year student.
 
-**Live demo:** <https://website-kit-wine.vercel.app/>
+**Live demo:** <https://cribedeck-cheat-sheet-library.vercel.app/>
 
 **Try the admin page:** open [`/tags`](https://website-kit-wine.vercel.app/tags) and use the passcode `phuwanai24`. It is a demo passcode, shared on purpose so you can create, rename and delete tags.
 
